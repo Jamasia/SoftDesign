@@ -1,0 +1,212 @@
+:root {
+  /* to the root level, we're perma branding it with deez lol */
+  --font-sans: Inter, sans-serif;
+
+  /* Colors */
+  --color-bg: lightcyan;
+  --color-text: #000;
+  --color-link: rgb(0, 183, 255);
+  --color-link-hover: rgb(57, 126, 255);
+
+  /* Spacing Scale (like Tailwind’s 1,2,3,4…) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+}
+/*I'm not really sure why we need this, but the documentation says we should*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/*THE COMPONENT ATTRIBUTES*/
+/*The line below sets the general values for every component in the entire html file that this css file references*/
+html {
+    font-family: Inter, sans-serif;
+}
+/*The line below sets the general values for every component in the body of the html file that this css file references*/
+body{
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+/*The line below sets the general values for every component in the anchor, or "a", of the html file that this css file references*/
+a {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus {
+  color: var(--color-link-hover);
+  text-decoration: underline;
+}
+.font-sans {
+  font-family: var(--font-sans);
+}
+/*Everything below this, read more about it in documentation*/
+/* Background Color */
+.bg-cyan-50 {
+  background-color: var(--color-bg) !important;
+}
+
+/* Text Color */
+.text-black {
+  color: var(--color-text) !important;
+}
+.text-blue {
+  color: var(--color-link) !important;
+}
+
+/* Spacing */
+.p-1  { padding: var(--space-1)  !important; }
+.p-2  { padding: var(--space-2)  !important; }
+.p-3  { padding: var(--space-3)  !important; }
+.p-4  { padding: var(--space-4)  !important; }
+
+.m-1  { margin:  var(--space-1)  !important; }
+.m-2  { margin:  var(--space-2)  !important; }
+.m-3  { margin:  var(--space-3)  !important; }
+.m-4  { margin:  var(--space-4)  !important; }
+
+/* Layout */
+.flex            { display: flex  !important; }
+.items-center    { align-items: center !important; }
+.justify-center  { justify-content: center !important; }
+.grid            { display: grid  !important; }
+
+/* Container (centered content) */
+.container {
+  max-width: 1024px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+}
+
+/* Header Elements */
+h1, h2, h3 {
+  font-family: var(--font-sans);
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-2);
+}
+
+/* Table Styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-4);
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: var(--space-2);
+  text-align: left;
+}
+
+th {
+  background-color: #e5f3ff;
+}
+
+/* Button Styling */
+button {
+  font-family: var(--font-sans);
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-link);
+  color: white;
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--color-link-hover);
+}
+
+/* Utility Class for Cards */
+.card {
+  background: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+/* Section Spacing Utility */
+.section {
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+/* Layout container for sidebar and content */
+body {
+  display: flex;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Sidebar styles */
+.sidebar {
+  width: 220px;
+  background-color: #20232a;
+  color: white;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* Sidebar header */
+.sidebar-header h1 {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-4);
+  color: #61dafb;
+}
+
+/* Sidebar navigation links */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sidebar-nav .nav-link {
+  padding: var(--space-2) var(--space-3);
+  border-radius: 4px;
+  background-color: transparent;
+  color: white;
+  transition: background-color 0.2s ease;
+}
+
+.sidebar-nav .nav-link:hover,
+.sidebar-nav .nav-link.active {
+  background-color: #282c34;
+  color: #61dafb;
+}
+
+/* Main content area */
+.main-content {
+  flex: 1;
+  padding: var(--space-4);
+  overflow-y: auto;
+}
+
+/* Hide inactive sections */
+.hidden {
+  display: none;
+}
+
+/* Dashboard card specifically */
+.dashboard-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 5px rgba(0, 195, 255, 0.1);
+  padding: var(--space-4);
+  margin-top: var(--space-4);
+}

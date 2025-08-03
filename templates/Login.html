@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!--Begin HTML page-->
+<html lang="en">
+
+    <!--This portion of the code declares the values that will be present in the header. The header is the text on the tab overview-->
+    <head>
+        <!--declare what are the characters involved-->
+        <meta charset="utf-8">
+        <!--This line is what declares the website to be flexible with the user's screen. without it, it cannot be cross compatible between phones and computers-->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <!--Link to our custom utility CSS-->
+        <link   
+            rel="stylesheet" 
+            href="{{ url_for('static', filename='TheBranding.css') }}"
+        >
+        <!--below this is the line that will show on the page head-->
+        <title>
+            PharmaSys Login
+        </title>
+    </head>
+
+    <!--This portion of the code is the body initialization.
+    The class declaration creates the specifics that the application can work with, beginning with the color utilization and positioning-->
+    <body class="font-sans bg-cyan-50 text-black flex items-center justify-center" style="min-height: 100vh;">
+        <!--Since this is the log in page, we can squeeze the pad into a main class-->
+        <main class="container p-4" style=
+            "background-color: white; 
+            border: 1px solid var(--color-bg); 
+            border-radius: 1rem; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+            max-width: 20rem; width: 100%;
+        ">
+            <!-- logo "feel free to swap out the logo to something else here"-->
+            <div class="flex justify-center mb-6">
+                <img 
+                    width="200"
+                    height="200"
+                    src="{{ url_for('static', filename='Assets/Logo.png') }}"
+                    alt="PharmaSys" 
+                    class="h-12"
+                />
+            </div>
+            <!--This is the first row of the program-->
+            <h1 class="m-4 text-black" style="font-size: 1.5rem; font-weight: 600; text-align: center;">
+                Login
+            </h1>
+            <!--This section is the initialization for the form entry for log in. 
+            Everything will be compiled and sent to the backend script immediately after pressing a button-->
+            <form class="m-2" method="post" action="/login">
+                <!--employee-->
+                <div class="m-2">
+                    <input
+                        id="employeeId"
+                        name="employeeId"
+                        type="text"
+                        placeholder="Employee ID"
+                        class="p-2"
+                        style="width: 100%; border: 1px solid var(--color-text); border-radius: 0.5rem;"
+                        required
+                    />
+                </div>
+                <!--User-->
+                <div class="m-2">
+                    <input
+                        id="username"
+                        name="username"
+                        type="text"
+                        placeholder="Username"
+                        class="p-2"
+                        style="width: 100%; border: 1px solid var(--color-text); border-radius: 0.5rem;"
+                        required
+                    />
+                </div>
+                <!--Password-->
+                <div class="m-2">
+                    <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        placeholder="Password"
+                        class="p-2"
+                        style="width: 100%; border: 1px solid var(--color-text); border-radius: 0.5rem;"
+                        required
+                    />
+                </div>
+                <button
+                    type="submit"
+                    class="m-2 p-2 text-black"
+                    style="width: 100%; border: none; border-radius: 0.5rem; background-color: var(--color-link); color: white;"
+                >
+                    Log In
+                </button>
+            </form>
+            <!--The div function is how to create "classes" in html. This one creates a hyperlink section, divided from the rest of the script-->
+            <div class="m-4 flex justify-between" style="font-size: 0.875rem; color: var(--color-link);">
+                <!--The a function below is an anchor. This allows us to create href attributes
+                standing for Hyperlink, which can let us be redirected to the target website being indicated-->
+                <!--Lets use b instead of a for non anchor related text-->
+                <b>
+                    Forgot password?
+                </b>
+                <!--Same thing as above, almighty href. But this time, we patched that shit-->
+                <a href="{{ url_for('signup_page') }}" class="hover:underline" style="color: var(--color-link);">
+                    Create account
+                </a>
+            </div>
+        </main>
+    </body>
+
+</html>
